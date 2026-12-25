@@ -1,0 +1,16 @@
+{
+  // Used by `pnpm type-check` only. Expo libraries import 'react' types without
+  // declaring them, so they get whichever @types/react pnpm hoists: 18 (this app)
+  // or 19 (another workspace package). Pin them to this app's version. Not in
+  // tsconfig.json, because Metro applies its `paths` to the app bundle.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      "@esite/shared": ["../../packages/shared/src"],
+      "@esite/db": ["../../packages/db/src"],
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"]
+    }
+  }
+}

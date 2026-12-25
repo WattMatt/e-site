@@ -127,6 +127,12 @@ membership.
 > on `/projects/[id]/settings/rates` and follow that row (`COST_VIEW_ROLES` on
 > the project) *and* require the project to belong to the caller's org.
 
+> **Typical quantities (migration `00263`, no page yet).** `material_spellings`,
+> `typical_quantity_sets` and `typical_quantity_lines` use the same org-level gate
+> as the rate library. Only owner/admin may confirm a spelling or change a
+> confirmed one. Take-off sets and lines are immutable; a correction is a new set.
+> Proven in `scripts/db/assert-typical-quantities.sql`.
+
 > `/metrics` (labelled "Adoption" in the sidebar) renders
 > `public.platform_metrics_weekly` and is gated twice:
 > `requireRolePage(OWNER_ADMIN)` on the page, and a RESTRICTIVE SELECT policy on
